@@ -162,7 +162,10 @@ function parseMd(s: string, f: number, href: string | undefined, out: Seg[], c?:
       const src = m[8] ?? m[10] ?? /src=["']([^"']+)/i.exec(m[0])?.[1];
       const url = LOOK.img && src ? LOOK.res?.(src) : null;
       if (url) out.push({ t: "", f: f | IMG, src: url });
-      else if (m[8] !== undefined) plain("!"), plain(m[8], m[8]); // Bilder aus: wie bisher „!name"
+      else if (m[8] !== undefined) {
+        plain("!");
+        plain(m[8], m[8]);
+      } // Bilder aus: wie bisher „!name"
       else plain(m[0]);
     } else if (m[11] !== undefined) parseMd(m[12] ?? m[11], f, m[11], out, c);
     else if (m[13] !== undefined) parseMd(m[13], f, m[14], out, c);
@@ -381,7 +384,10 @@ export class TextMeasurer {
         row = [];
         rw = 0;
       }
-      if (!row.length) (g = 0), (word[0] = { ...word[0], sp: false });
+      if (!row.length) {
+        g = 0;
+        word[0] = { ...word[0], sp: false };
+      }
       row.push(...word);
       rw += g + ww;
     };

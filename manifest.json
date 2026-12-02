@@ -1,9 +1,9 @@
 {
   "id": "markdown-mind-map",
   "name": "Markdown Mind Map Editor",
-  "version": "1.45.0",
-  "minAppVersion": "1.6.6",
-  "description": "Write in plain Markdown or drag branches on the map. Note and map stay in sync, bi-directional, in one ordinary Markdown file you own.",
+  "version": "1.45.1",
+  "minAppVersion": "1.7.2",
+  "description": "Bi-directional mind map and note editor in one. Write text and it becomes a branch; drag a branch and it becomes text. Note and map stay in sync in one ordinary Markdown file you own. Works on desktop, phone and tablet.",
   "author": "Alexander Gladski",
   "authorUrl": "https://markdown-mindmap.com",
   "isDesktopOnly": false

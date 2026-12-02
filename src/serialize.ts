@@ -22,7 +22,6 @@ import {
   MindMapDoc,
   MindNode,
   NodeShape,
-  NodeSide,
   childrenOf,
   colorOf,
   emptyDoc,

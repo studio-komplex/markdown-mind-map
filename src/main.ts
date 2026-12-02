@@ -29,7 +29,7 @@ import {
 } from "obsidian";
 import { EditorState, StateEffect, StateField } from "@codemirror/state";
 import { Decoration, DecorationSet, EditorView, WidgetType } from "@codemirror/view";
-import { Lang, getLang, setLang, t } from "./i18n";
+import { Lang, setLang, t } from "./i18n";
 
 import { ausserhalbMoeglich, istAusserhalb, leseAussen, oeffnenDialog, ordnerDialog, schreibeAussen, speicherDialog } from "./ablage";
 import { placeNew } from "./layout";
@@ -181,8 +181,7 @@ class DatenBalken extends WidgetType {
     return true;
   }
   toDOM(view: EditorView): HTMLElement {
-    const el = document.createElement("div");
-    el.className = "mms-data-fold";
+    const el = createDiv({ cls: "mms-data-fold" });
     el.textContent = t("🗃️ Kartendaten (ausgeblendet) — antippen zum Zeigen");
     el.onclick = () => view.dispatch({ effects: zeigeDaten.of(null) });
     return el;
@@ -1379,7 +1378,7 @@ class MindMapStudioSettingTab extends PluginSettingTab {
         const data: unknown = JSON.parse(text);
         if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("not an object");
         // only known settings are taken over; anything else in the file is ignored
-        const known = Object.fromEntries(Object.entries(data).filter(([k]) => k in DEFAULT_SETTINGS));
+        const known = Object.fromEntries(Object.entries(data as Record<string, unknown>).filter(([k]) => k in DEFAULT_SETTINGS));
         if (!Object.keys(known).length) throw new Error("no settings");
         this.plugin.settings = Object.assign({}, DEFAULT_SETTINGS, known);
         setLang(this.plugin.settings.language);

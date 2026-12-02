@@ -2454,11 +2454,11 @@ export class MindMapStudioView extends ItemView {
       // Website (Front END): a normal browser download — the browser asks where to save.
       if ((Platform as { isWeb?: boolean }).isWeb) {
         const d = await data();
-        const a = document.createElement("a");
+        const a = createEl("a");
         a.href = URL.createObjectURL(new Blob([d as BlobPart]));
         a.download = fileName;
         a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        window.setTimeout(() => URL.revokeObjectURL(a.href), 2000);
         return;
       }
       if (ausserhalbMoeglich()) {
@@ -2498,7 +2498,7 @@ export class MindMapStudioView extends ItemView {
     const img = new Image();
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     await img.decode();
-    const c = document.createElement("canvas");
+    const c = createEl("canvas");
     c.width = Math.round(w * k);
     c.height = Math.round(h * k);
     (c.getContext("2d") as CanvasRenderingContext2D).drawImage(img, 0, 0, c.width, c.height);
@@ -5922,7 +5922,8 @@ interface NotePickerOptions {
  * Ordner sortieren wie Obsidians Dateiliste links: nach Namen, ohne Groß/klein,
  * Zahlen der Größe nach (`getSortedFolderItems` in Obsidian 1.15).
  */
-const ORDNER_SORT = new Intl.Collator(undefined, { usage: "sort", sensitivity: "base", numeric: true }).compare;
+const ORDNER_COLLATOR = new Intl.Collator(undefined, { usage: "sort", sensitivity: "base", numeric: true });
+const ORDNER_SORT = (a: string, b: string): number => ORDNER_COLLATOR.compare(a, b);
 
 /** Ein Ordner im Auswahlbaum. */
 interface OrdnerKnoten {

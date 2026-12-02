@@ -1221,7 +1221,7 @@ body.is-mobile.mms-typing .app-container {
   overflow: auto;
   white-space: pre-wrap;
   word-break: break-word;
-  font-family: var(--font-monospace, ui-monospace, Consolas, monospace);
+  font-family: var(--font-monospace, Consolas, monospace);
   font-size: 11.5px;
   line-height: 1.5;
   color: var(--text-normal);

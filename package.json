@@ -1,7 +1,7 @@
 {
   "name": "markdown-mind-map",
-  "version": "1.45.0",
-  "description": "Write in plain Markdown or drag branches on the map. Note and map stay in sync, bi-directional, in one ordinary Markdown file you own.",
+  "version": "1.45.1",
+  "description": "Bi-directional mind map and note editor in one. Write text and it becomes a branch; drag a branch and it becomes text. Note and map stay in sync in one ordinary Markdown file you own. Works on desktop, phone and tablet.",
   "main": "main.js",
   "scripts": {
     "dev": "node esbuild.config.mjs",
@@ -24,5 +24,9 @@
     "obsidian": "^1.5.7",
     "tslib": "^2.6.2",
     "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "@codemirror/state": "^6.5.0",
+    "@codemirror/view": "^6.38.6"
   }
 }
