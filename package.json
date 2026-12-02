@@ -1,0 +1,28 @@
+{
+  "name": "markdown-mind-map",
+  "version": "1.45.0",
+  "description": "Write in plain Markdown or drag branches on the map. Note and map stay in sync, bi-directional, in one ordinary Markdown file you own.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production"
+  },
+  "keywords": [
+    "obsidian",
+    "mind map",
+    "markdown",
+    "mermaid"
+  ],
+  "author": "Alexander Gladski",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "esbuild": "^0.20.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-obsidianmd": "^0.6.0",
+    "mermaid": "^11.16.0",
+    "obsidian": "^1.5.7",
+    "tslib": "^2.6.2",
+    "typescript": "^5.4.0"
+  }
+}
