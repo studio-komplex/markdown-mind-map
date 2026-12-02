@@ -1,6 +1,6 @@
 {
   "name": "markdown-mind-map",
-  "version": "1.45.1",
+  "version": "1.45.2",
   "description": "Bi-directional mind map and note editor in one. Write text and it becomes a branch; drag a branch and it becomes text. Note and map stay in sync in one ordinary Markdown file you own. Works on desktop, phone and tablet.",
   "main": "main.js",
   "scripts": {

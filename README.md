@@ -22,7 +22,7 @@ The same map on Android: tap a bubble, add branches with ＋, type, swipe betwee
 
 ## Install
 
-**From Obsidian:** Settings → Community plugins → Browse → search for "Markdown Mind Map Editor" → Install → Enable.
+**From Obsidian:** Settings → Community plugins → Browse → search for "Markdown Mindmap Editor" → Install → Enable.
 
 **By hand:** copy `main.js`, `manifest.json` and `styles.css` from the latest release into `<your vault>/.obsidian/plugins/markdown-mind-map/`, restart Obsidian and switch the plugin on under Settings → Community plugins.
 
@@ -75,7 +75,7 @@ This map shows every function, and it was made with the plugin itself. A few tha
 - **A note for each bubble.** Keep longer thoughts behind a bubble without cluttering the map.
 - **Share and export.** Save as Markdown, PDF, PNG or SVG, or send the whole map as one link.
 
-![All functions of Markdown Mind Map Editor as a mind map](images/functions-mind-map.png)
+![All functions of Markdown Mindmap Editor as a mind map](images/functions-mind-map.png)
 
 ## About
 
